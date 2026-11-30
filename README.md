@@ -1,9 +1,3 @@
-<div align="center">
-
-<a href="https://github.com/rtynbirf/polymath-gen"><img src="banner.png" width="100%" alt="polymath-gen — штандарт мастерской в каноне ORNAMENTAL MYTHO-REALISM"></a>
-
-</div>
-
 <!--ФОРЖ:МУЗА:НАЧАЛО-->
 <div align="center">
   <img src="https://cdn.jsdelivr.net/gh/rtynbirf/polymath-gen@main/repo-muse.svg" width="100%" alt="Муза polymath-gen: мастерская ЛОЗА ГЕНАРАЦИЙ, кузня ПОЛИМАТ, раунд 12 · REVE=РЕВО" />
@@ -19,8 +13,20 @@
 
 | ФАЙЛОВ | ПАПОК | КОММИТОВ | ОБНОВЛЕНО | РЕЛИЗОВ |
 |---:|---:|---:|---|---:|
-| 101 | 23 | 81 | 2026-11-28 | 1 |
+| 106 | 26 | 94 | 2026-11-30 | 1 |
 <!--ФОРЖ:ПАСПОРТ:КОНЕЦ-->
+
+# polymath-gen
+
+<div align="center">
+
+<a href="https://github.com/rtynbirf/polymath-gen"><img src="banner.png" width="100%" alt="polymath-gen — штандарт мастерской в каноне ORNAMENTAL MYTHO-REALISM"></a>
+
+</div>
+
+
+
+
 
 # polymath-gen
 
