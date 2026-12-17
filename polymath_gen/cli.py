@@ -39,6 +39,10 @@ def main(argv=None):
     ap.add_argument("--threshold", type=int, default=7, help="порог критика 1-10")
     ap.add_argument("--no-critic", action="store_true")
     ap.add_argument("--out", default="runs", help="каталог прогонов")
+    ap.add_argument("--eir-runtime", default=None,
+                    help="путь к существующему polymath-os/runtime (или POLYMATH_OS_RUNTIME)")
+    ap.add_argument("--require-eir", action="store_true",
+                    help="запретить прямой запуск без SINGULYAR EIR")
     ap.add_argument("--comfy-workflow", default=None, help="json workflow для ComfyUI")
     args = ap.parse_args(argv)
 
@@ -61,6 +65,30 @@ def main(argv=None):
         spec.mode = args.mode
 
     llm = _make_llm(args.llm)
+
+    from .integrations.singulyar_eir import discover_eir_runtime, run_with_eir
+    runtime_path = discover_eir_runtime(args.eir_runtime)
+    if args.eir_runtime or args.require_eir:
+        if runtime_path is None:
+            ap.error("SINGULYAR EIR не найден: укажите --eir-runtime или POLYMATH_OS_RUNTIME")
+    elif runtime_path is not None:
+        print("🛡 SINGULYAR EIR обнаружен — запуск через существующий контур управления.")
+
+    if runtime_path is not None:
+        result = run_with_eir(
+            spec, llm=llm, out_dir=args.out, rounds=args.rounds,
+            threshold=args.threshold, image_backend=args.backend,
+            video_backend=args.video_backend, critic_enabled=not args.no_critic,
+            comfy_workflow=args.comfy_workflow, runtime_path=str(runtime_path),
+        )
+        report = result.get("report") or {}
+        governance = result["governance"]
+        print(json.dumps({
+            "outputs": report.get("outputs", []),
+            "governance": governance,
+        }, ensure_ascii=False, indent=2))
+        return 0 if governance["state"] == "CONFIRMED" else 2
+
     orch = Orchestrator(llm=llm, out_dir=args.out, rounds=args.rounds,
                         threshold=args.threshold, image_backend=args.backend,
                         video_backend=args.video_backend, critic_enabled=not args.no_critic,
