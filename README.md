@@ -183,6 +183,7 @@ python -m polymath_gen.evolve --dry      # только показать, не �
 ## Документация
 
 - `docs/ARCHITECTURE.md` — схема организма агента
+- `docs/AAPS_INTEGRATION.md` — интеграция с существующим SINGULYAR EIR: intent, policy, durable ledger и readback
 - `docs/REVE_METHOD.md` — метод layout→render из нашего исследования архива Reve 2.0
 - `docs/MODELS.md` — модели с командами скачивания и лицензиями
 - `docs/FINETUNE.md` — обучение своей LoRA + prompt-эволюция на памяти прогонов
