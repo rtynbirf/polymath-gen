@@ -53,8 +53,9 @@ EIR, legacy direct execution remains available unless `--require-eir` is set.
 - Media files without a readable `state.json` produce `UNAVAILABLE`, not
   `ABSENT`: a process may have failed after creating an effect.
 - A partial or missing deliverable is not reported as `CONFIRMED`.
-- EIR evidence is stored at `<out>/_aaps/evidence.sqlite`; per-intent artifacts
-  are isolated under `<out>/_aaps/<intent-id>/`.
+- EIR evidence is stored at `<out>/_aaps/<intent-id>/evidence.sqlite`; each
+  non-idempotent media operation has an isolated ledger, avoiding concurrent
+  writers against the EIR runtime.
 
 The adapter uses the existing EIR state machine and SQLite ledger. It does not
 claim to attach the GENESIS production gates, browser-side SINGULYAR contracts,
@@ -69,7 +70,7 @@ the crash window where media exists but `state.json` does not.
 Run:
 
 ```bash
-python -m unittest tests.test_singulyar_eir
+python -m unittest discover -s tests -p 'test_singulyar_eir.py'
 ```
 
 The EIR runtime checkout must satisfy the Python version and dependencies
