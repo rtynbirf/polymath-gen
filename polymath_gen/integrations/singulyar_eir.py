@@ -187,7 +187,7 @@ def run_with_eir(spec, *, llm=None, out_dir="runs", rounds=2, threshold=7,
     intent_id = uuid.uuid4().hex
     run_root = (Path(out_dir).resolve() / "_aaps" / intent_id)
     run_root.mkdir(parents=True, exist_ok=True)
-    ledger_path = Path(out_dir).resolve() / "_aaps" / "evidence.sqlite"
+    ledger_path = run_root / "evidence.sqlite"
     ledger_path.parent.mkdir(parents=True, exist_ok=True)
 
     adapter = PolymathGenAdapter(llm, {
